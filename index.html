@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MYS Lastik | 7/24 Yol Yardım & Lastikçi | Mobil Lastik Servisi</title>
+    
+    <!-- SEO Meta Etiketleri (Arama Motorları İçin Kritik) -->
+    <meta name="description" content="MYS Lastik ile yolda kalmayın! 7/24 lastikçi, acil yol yardım, mobil lastik servisi ve yerinde lastik değişimi hizmetleri. Konum gönderin, anında gelelim.">
+    <meta name="keywords" content="lastikçi, yol yardım lastik, 7/24 lastikçi, mobil lastik servisi, acil lastik değişimi, en yakın lastikçi">
+    <meta name="author" content="MYS Lastik">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Konfigürasyonu -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mysred: '#E60000',     // Agresif, dikkat çekici Kırmızı
+                        mysdark: '#121212',    // Koyu Siyah
+                        mysgray: '#1F1F1F',    // Koyu Gri (Kartlar vs için)
+                        whatsapp: '#25D366'    // Orijinal WhatsApp Yeşili
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Özelleştirilmiş Animasyonlar ve Scroll Davranışı */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+        .pulse-btn {
+            animation: pulse-red 2s infinite;
+        }
+        .pulse-whatsapp {
+            animation: pulse-green 2s infinite;
+        }
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(230, 0, 0, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(230, 0, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(230, 0, 0, 0); }
+        }
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        
+        /* Resim Overlay Karartma */
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(18,18,18,0.9) 0%, rgba(18,18,18,0.7) 50%, rgba(18,18,18,0.5) 100%);
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+
+    <!-- WhatsApp Sabit Buton (Desktop & Sağ Alt) -->
+    <a href="https://wa.me/905308869140?text=Merhaba,%20acil%20lastik%20yardımı%20gerekiyor." target="_blank" class="fixed bottom-24 md:bottom-8 right-6 bg-whatsapp text-white w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center text-3xl md:text-4xl shadow-2xl z-50 pulse-whatsapp transition-transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Header / Navbar -->
+    <header class="fixed w-full top-0 z-40 bg-mysdark text-white shadow-lg transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 text-2xl md:text-3xl font-black tracking-tight">
+                    <img src="https://i.hizliresim.com/dz5drr2.png" alt="MYS Lastik Logo" class="h-12 md:h-16 w-auto object-contain">
+                    <div><span class="text-mysred">MYS</span> LASTİK</div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-8 font-semibold">
+                    <a href="#hero" class="hover:text-mysred transition duration-300">Anasayfa</a>
+                    <a href="#emergency" class="hover:text-mysred transition duration-300">Yol Yardım</a>
+                    <a href="#services" class="hover:text-mysred transition duration-300">Hizmetler</a>
+                    <a href="#contact" class="hover:text-mysred transition duration-300">İletişim</a>
+                </nav>
+
+                <!-- Desktop Call Button -->
+                <div class="hidden md:block">
+                    <a href="tel:+905308869140" class="bg-mysred hover:bg-red-700 text-white font-bold py-2 px-6 rounded-full inline-flex items-center transition duration-300">
+                        <i class="fa-solid fa-phone mr-2"></i> 0530 886 91 40
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-mysred focus:outline-none">
+                        <i class="fa-solid fa-bars text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-mysgray absolute w-full left-0 border-t border-gray-700">
+            <a href="#hero" class="block px-6 py-4 border-b border-gray-700 hover:bg-mysred font-semibold">Anasayfa</a>
+            <a href="#emergency" class="block px-6 py-4 border-b border-gray-700 hover:bg-mysred font-semibold">Yol Yardım</a>
+            <a href="#services" class="block px-6 py-4 border-b border-gray-700 hover:bg-mysred font-semibold">Hizmetler</a>
+            <a href="#contact" class="block px-6 py-4 hover:bg-mysred font-semibold">İletişim</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <main>
+        <section id="hero" class="relative h-screen flex items-center justify-center lg:justify-start pt-20">
+            <!-- Background Image -->
+            <div class="absolute inset-0 w-full h-full">
+                <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&w=1920&auto=format&fit=crop" alt="Mobil Lastik Servisi ve Yol Yardım" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 hero-overlay"></div>
+            </div>
+
+            <div class="container mx-auto px-4 lg:px-8 relative z-10 text-center lg:text-left">
+                <div class="max-w-3xl" data-aos="fade-up" data-aos-duration="1000">
+                    <span class="bg-mysred text-white text-sm md:text-base font-bold px-4 py-1 rounded-full uppercase tracking-wider mb-6 inline-block">7/24 Kesintisiz Hizmet</span>
+                    
+                    <h1 class="text-4xl md:text-6xl lg:text-7xl font-black text-white leading-tight mb-6">
+                        7/24 YOL YARDIM & <br> <span class="text-mysred">LASTİK HİZMETİ</span>
+                    </h1>
+                    
+                    <p class="text-lg md:text-2xl text-gray-300 font-medium mb-10">
+                        Yolda kaldığınızda tek telefonla anında yanınızdayız. En yakın lastikçi her an hazır!
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="https://wa.me/905308869140?text=Merhaba,%20acil%20lastik%20yardımı%20gerekiyor." target="_blank" class="bg-whatsapp hover:bg-green-600 text-white font-bold py-4 px-8 rounded-full text-lg flex items-center justify-center transition duration-300 transform hover:-translate-y-1 shadow-lg pulse-whatsapp">
+                            <i class="fa-brands fa-whatsapp text-2xl mr-3"></i> WhatsApp'tan Yardım Al
+                        </a>
+                        <a href="tel:+905308869140" class="bg-transparent border-2 border-white hover:bg-white hover:text-mysdark text-white font-bold py-4 px-8 rounded-full text-lg flex items-center justify-center transition duration-300">
+                            <i class="fa-solid fa-phone-volume mr-3"></i> Hemen Ara
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EMERGENCY SECTION (CRITICAL) -->
+        <section id="emergency" class="bg-mysdark text-white py-20 relative overflow-hidden">
+            <!-- Arka Plan Süslemesi -->
+            <div class="absolute top-0 right-0 w-1/2 h-full bg-mysred transform skew-x-12 translate-x-32 opacity-10 hidden lg:block"></div>
+            
+            <div class="container mx-auto px-4 lg:px-8 relative z-10">
+                <div class="flex flex-col lg:flex-row items-center gap-12">
+                    
+                    <!-- Sol Taraf: Detaylar ve Adımlar -->
+                    <div class="lg:w-1/2" data-aos="fade-right">
+                        <span class="bg-mysred text-white text-sm font-bold px-4 py-1 rounded-full uppercase tracking-wider mb-4 inline-block">7/24 Aktif Operasyon</span>
+                        <h2 class="text-3xl md:text-5xl font-black mb-6 uppercase">Acil Yol Yardım & <span class="text-mysred">Mobil Lastik</span></h2>
+                        <p class="text-gray-300 text-lg mb-8">
+                            Otobanda, ıssız bir yolda veya gecenin bir yarısı lastiğiniz mi patladı? Endişelenmeyin! Tam donanımlı yol yardım aracımızla bulunduğunuz konuma anında geliyoruz.
+                        </p>
+                        
+                        <!-- Yol Yardım Adımları -->
+                        <div class="space-y-6 mb-10">
+                            <div class="flex items-start">
+                                <div class="bg-mysred w-12 h-12 rounded-full flex items-center justify-center text-xl font-black shrink-0 mr-4 shadow-lg shadow-red-500/30">1</div>
+                                <div>
+                                    <h3 class="text-xl font-bold mb-1">Konum Gönderin</h3>
+                                    <p class="text-gray-400">WhatsApp üzerinden tek tıkla bulunduğunuz konumu bize iletin.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-mysred w-12 h-12 rounded-full flex items-center justify-center text-xl font-black shrink-0 mr-4 shadow-lg shadow-red-500/30">2</div>
+                                <div>
+                                    <h3 class="text-xl font-bold mb-1">Hemen Yola Çıkalım</h3>
+                                    <p class="text-gray-400">Size en yakın mobil lastik aracımız anında harekete geçer ve hızlıca ulaşır.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-mysred w-12 h-12 rounded-full flex items-center justify-center text-xl font-black shrink-0 mr-4 shadow-lg shadow-red-500/30">3</div>
+                                <div>
+                                    <h3 class="text-xl font-bold mb-1">Yerinde Hızlı Çözüm</h3>
+                                    <p class="text-gray-400">Uzman ekibimiz lastik değişimi veya tamirini yerinde dakikalar içinde halleder, yola güvenle devam edersiniz.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="https://wa.me/905308869140?text=Merhaba,%20acil%20lastik%20yardımı%20gerekiyor.%20Konumum:" target="_blank" class="bg-whatsapp hover:bg-green-600 text-white font-black text-lg md:text-xl py-4 px-8 rounded-full inline-flex items-center transition duration-300 shadow-[0_0_20px_rgba(37,211,102,0.4)] hover:scale-105 pulse-whatsapp w-full sm:w-auto justify-center">
+                            <i class="fa-solid fa-location-dot mr-3 text-2xl"></i> KONUM GÖNDER
+                        </a>
+                    </div>
+
+                    <!-- Sağ Taraf: Araç Görseli -->
+                    <div class="lg:w-1/2 relative flex justify-center" data-aos="fade-left" data-aos-delay="200">
+                        <!-- Görsel arkası kırmızı ışık efekti -->
+                        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-2/3 h-2/3 bg-mysred rounded-full blur-[80px] opacity-20"></div>
+                        <img src="https://i.hizliresim.com/htx36x9.png" alt="MYS Lastik Acil Yol Yardım Aracı" class="w-2/3 md:w-3/4 max-w-sm h-auto drop-shadow-[0_20px_30px_rgba(230,0,0,0.15)] relative z-10 transform hover:scale-105 transition duration-500">
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES SECTION -->
+        <section id="services" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4 lg:px-8">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <span class="text-mysred font-bold tracking-widest uppercase">Profesyonel Çözümler</span>
+                    <h2 class="text-3xl md:text-5xl font-black text-mysdark mt-2">Hizmetlerimiz</h2>
+                    <div class="w-24 h-1 bg-mysred mx-auto mt-4"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Service 1 -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 border-b-4 border-transparent hover:border-mysred group" data-aos="fade-up" data-aos-delay="100">
+                        <div class="w-16 h-16 bg-red-50 text-mysred rounded-lg flex items-center justify-center text-3xl mb-6 group-hover:bg-mysred group-hover:text-white transition duration-300">
+                            <i class="fa-solid fa-truck"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Mobil Lastik Servisi</h3>
+                        <p class="text-gray-600">Yolda mı kaldınız? Mobil servis aracımızla bulunduğunuz yere gelip lastik sorunlarınızı anında çözüyoruz.</p>
+                    </div>
+                    <!-- Service 2 -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 border-b-4 border-transparent hover:border-mysred group" data-aos="fade-up" data-aos-delay="200">
+                        <div class="w-16 h-16 bg-red-50 text-mysred rounded-lg flex items-center justify-center text-3xl mb-6 group-hover:bg-mysred group-hover:text-white transition duration-300">
+                            <i class="fa-solid fa-car-side"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Yol Yardım</h3>
+                        <p class="text-gray-600">7 gün 24 saat kesintisiz acil yol yardım hizmeti. Nerede olursanız olun bir telefon kadar yakınız.</p>
+                    </div>
+                    <!-- Service 3 -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 border-b-4 border-transparent hover:border-mysred group" data-aos="fade-up" data-aos-delay="300">
+                        <div class="w-16 h-16 bg-red-50 text-mysred rounded-lg flex items-center justify-center text-3xl mb-6 group-hover:bg-mysred group-hover:text-white transition duration-300">
+                            <i class="fa-solid fa-dharmachakra"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Lastik Satışı</h3>
+                        <p class="text-gray-600">Dünyanın önde gelen lastik markaları en uygun fiyatlarla. Yaz, kış ve 4 mevsim lastik çeşitleri.</p>
+                    </div>
+                    <!-- Service 4 -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 border-b-4 border-transparent hover:border-mysred group" data-aos="fade-up" data-aos-delay="400">
+                        <div class="w-16 h-16 bg-red-50 text-mysred rounded-lg flex items-center justify-center text-3xl mb-6 group-hover:bg-mysred group-hover:text-white transition duration-300">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Balans Ayarı</h3>
+                        <p class="text-gray-600">Direksiyon titremesini önleyen, sürüş güvenliğinizi ve konforunuzu artıran hassas bilgisayarlı balans ayarı.</p>
+                    </div>
+                    <!-- Service 5 -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:-translate-y-2 border-b-4 border-transparent hover:border-mysred group" data-aos="fade-up" data-aos-delay="500">
+                        <div class="w-16 h-16 bg-red-50 text-mysred rounded-lg flex items-center justify-center text-3xl mb-6 group-hover:bg-mysred group-hover:text-white transition duration-300">
+                            <i class="fa-solid fa-compact-disc"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Jant Hizmetleri</h3>
+                        <p class="text-gray-600">Eğik veya hasarlı jantların düzeltilmesi, jant parlatma ve yeni jant satışı ile aracınızın görünümünü yenileyin.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BRANDS SECTION -->
+        <section id="brands" class="py-16 bg-white border-y border-gray-100">
+            <div class="container mx-auto px-4 lg:px-8 text-center" data-aos="fade-up">
+                <span class="text-mysred font-bold tracking-widest uppercase">Güvencemiz Markalarımız</span>
+                <h2 class="text-3xl md:text-5xl font-black text-mysdark mt-2 mb-10">Dünyaca Ünlü Markalar</h2>
+                
+                <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition duration-500 cursor-default">
+                    <span class="text-2xl md:text-4xl font-black font-serif">MICHELIN</span>
+                    <span class="text-2xl md:text-4xl font-black italic tracking-tighter">GOODYEAR</span>
+                    <span class="text-2xl md:text-4xl font-black">Continental</span>
+                    <span class="text-2xl md:text-4xl font-black">BRIDGESTONE</span>
+                    <span class="text-2xl md:text-4xl font-black uppercase tracking-widest">Pirelli</span>
+                    <span class="text-2xl md:text-4xl font-black">LASSA</span>
+                    <span class="text-2xl md:text-4xl font-black">PETLAS</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY US SECTION -->
+        <section class="py-20 bg-mysdark text-white relative">
+            <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+            <div class="container mx-auto px-4 lg:px-8 relative z-10">
+                <div class="flex flex-col lg:flex-row items-center gap-12">
+                    <div class="lg:w-1/2" data-aos="fade-right">
+                        <h2 class="text-3xl md:text-5xl font-black mb-6">Neden Bizi <span class="text-mysred">Tercih Etmelisiniz?</span></h2>
+                        <p class="text-gray-400 text-lg mb-8">Yılların verdiği tecrübe ile aracınızın lastik bakımı ve acil yol yardım ihtiyaçlarında bölgenin en güvenilir firmasıyız.</p>
+                        
+                        <ul class="space-y-4">
+                            <li class="flex items-center text-xl font-medium">
+                                <i class="fa-solid fa-circle-check text-mysred text-2xl mr-4"></i> Hızlı Müdahale (Max. 30 Dk)
+                            </li>
+                            <li class="flex items-center text-xl font-medium">
+                                <i class="fa-solid fa-circle-check text-mysred text-2xl mr-4"></i> Bütçe Dostu Uygun Fiyatlar
+                            </li>
+                            <li class="flex items-center text-xl font-medium">
+                                <i class="fa-solid fa-circle-check text-mysred text-2xl mr-4"></i> Profesyonel ve Deneyimli Ekip
+                            </li>
+                            <li class="flex items-center text-xl font-medium">
+                                <i class="fa-solid fa-circle-check text-mysred text-2xl mr-4"></i> %100 Müşteri Memnuniyeti
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="lg:w-1/2 grid grid-cols-2 gap-4" data-aos="fade-left">
+                        <div class="bg-mysgray p-8 rounded-xl text-center border-b-4 border-mysred">
+                            <h4 class="text-4xl font-black text-white mb-2">10+</h4>
+                            <p class="text-gray-400 font-semibold">Yıllık Tecrübe</p>
+                        </div>
+                        <div class="bg-mysgray p-8 rounded-xl text-center border-b-4 border-mysred mt-8">
+                            <h4 class="text-4xl font-black text-white mb-2">5000+</h4>
+                            <p class="text-gray-400 font-semibold">Mutlu Müşteri</p>
+                        </div>
+                        <div class="bg-mysgray p-8 rounded-xl text-center border-b-4 border-mysred -mt-8">
+                            <h4 class="text-4xl font-black text-white mb-2">24/7</h4>
+                            <p class="text-gray-400 font-semibold">Kesintisiz Destek</p>
+                        </div>
+                        <div class="bg-mysgray p-8 rounded-xl text-center border-b-4 border-mysred">
+                            <h4 class="text-4xl font-black text-white mb-2">15dk</h4>
+                            <p class="text-gray-400 font-semibold">Ortalama Varış</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOCIAL PROOF (REVIEWS) -->
+        <section class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4 lg:px-8">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <h2 class="text-3xl md:text-5xl font-black text-mysdark">Müşteri Yorumları</h2>
+                    <div class="w-24 h-1 bg-mysred mx-auto mt-4"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Review 1 -->
+                    <div class="bg-white p-8 rounded-xl shadow-md relative" data-aos="fade-up" data-aos-delay="100">
+                        <i class="fa-solid fa-quote-right absolute top-6 right-8 text-4xl text-gray-200"></i>
+                        <div class="flex text-yellow-400 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-600 mb-6 italic">"Gece 3'te otobanda lastiğim patladı. WhatsApp'tan konum attım, 20 dakikada gelip yerinde lastiği değiştirdiler. Harika hizmet, kesinlikle tavsiye ederim."</p>
+                        <div class="font-bold text-mysdark">- Ahmet Y.</div>
+                    </div>
+                    <!-- Review 2 -->
+                    <div class="bg-white p-8 rounded-xl shadow-md relative" data-aos="fade-up" data-aos-delay="200">
+                        <i class="fa-solid fa-quote-right absolute top-6 right-8 text-4xl text-gray-200"></i>
+                        <div class="flex text-yellow-400 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-600 mb-6 italic">"Kış lastiklerimi MYS Lastik'ten aldım. Fiyatları piyasaya göre çok uygundu. Balans ayarını da kusursuz yaptılar. Esnaflıkları on numara."</p>
+                        <div class="font-bold text-mysdark">- Mehmet C.</div>
+                    </div>
+                    <!-- Review 3 -->
+                    <div class="bg-white p-8 rounded-xl shadow-md relative" data-aos="fade-up" data-aos-delay="300">
+                        <i class="fa-solid fa-quote-right absolute top-6 right-8 text-4xl text-gray-200"></i>
+                        <div class="flex text-yellow-400 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <p class="text-gray-600 mb-6 italic">"Eşim yolda kaldığında çok panik yapmıştık. Telefonda bizi sakinleştirdiler ve hemen mobil aracı yönlendirdiler. Güvenilir ve çok hızlılar."</p>
+                        <div class="font-bold text-mysdark">- Ayşe T.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA BANNER -->
+        <section class="py-16 bg-mysred text-white">
+            <div class="container mx-auto px-4 lg:px-8 text-center" data-aos="zoom-in">
+                <h2 class="text-3xl md:text-5xl font-black mb-6">Yolda kalmayın – hemen bize ulaşın!</h2>
+                <p class="text-xl mb-8 font-medium">Acil destek için 7/24 hazır bekliyoruz.</p>
+                <a href="tel:+905308869140" class="bg-mysdark hover:bg-black text-white font-bold py-4 px-10 rounded-full text-xl inline-flex items-center transition duration-300 shadow-xl pulse-btn">
+                    <i class="fa-solid fa-phone fa-shake mr-3"></i> TIKLA ARA
+                </a>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="py-20 bg-white">
+            <div class="container mx-auto px-4 lg:px-8">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <span class="text-mysred font-bold tracking-widest uppercase">Bize Ulaşın</span>
+                    <h2 class="text-3xl md:text-5xl font-black text-mysdark mt-2">İletişim & Konum</h2>
+                    <div class="w-24 h-1 bg-mysred mx-auto mt-4"></div>
+                </div>
+
+                <div class="flex flex-col lg:flex-row shadow-2xl rounded-2xl overflow-hidden">
+                    <!-- Contact Info -->
+                    <div class="lg:w-1/3 bg-mysdark text-white p-10 flex flex-col justify-center">
+                        <h3 class="text-2xl font-bold mb-8">MYS Lastik Servisi</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-mysred rounded-full flex items-center justify-center text-xl shrink-0 mr-4">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-300">Adres</h4>
+                                    <p class="text-lg">Teyfikbey mahallesi İstiklal Cad. No:30<br>Sefaköy, 34295 Küçükçekmece/İstanbul</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-mysred rounded-full flex items-center justify-center text-xl shrink-0 mr-4">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-300">7/24 Telefon</h4>
+                                    <p class="text-xl font-bold"><a href="tel:+905308869140" class="hover:text-mysred transition">0530 886 91 40</a></p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-whatsapp rounded-full flex items-center justify-center text-xl shrink-0 mr-4">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-300">WhatsApp Destek</h4>
+                                    <p class="text-xl font-bold"><a href="https://wa.me/905308869140?text=Merhaba,%20acil%20lastik%20yardımı%20gerekiyor." target="_blank" class="hover:text-whatsapp transition">Konum Gönder</a></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-10 pt-8 border-t border-gray-700 flex space-x-4">
+                            <a href="https://www.instagram.com/mys_otomotiv/" target="_blank" class="w-10 h-10 bg-gray-800 hover:bg-mysred rounded-full flex items-center justify-center transition duration-300"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-mysred rounded-full flex items-center justify-center transition duration-300"><i class="fa-brands fa-facebook-f"></i></a>
+                        </div>
+                    </div>
+                    
+                    <!-- Vstavka Google Maps -->
+                    <div class="lg:w-2/3 h-96 lg:h-auto">
+                        <iframe 
+                            src="https://maps.google.com/maps?q=41.0139353,28.7963831&t=&z=17&ie=UTF8&iwloc=&output=embed" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-mysdark border-t border-gray-800 text-gray-400 py-8 mb-16 md:mb-0">
+        <div class="container mx-auto px-4 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <span class="text-xl font-black text-white tracking-tight"><span class="text-mysred">MYS</span> LASTİK</span>
+                <p class="mt-2 text-sm">© 2026 Tüm Hakları Saklıdır.</p>
+            </div>
+            <div class="text-sm font-semibold text-center md:text-right">
+                7/24 Acil Yol Yardım & Mobil Lastikçi
+            </div>
+        </div>
+    </footer>
+
+    <!-- MOBILE STICKY BOTTOM BAR (Mobile Only) -->
+    <div class="md:hidden fixed bottom-0 w-full bg-mysdark border-t border-gray-800 flex z-40 shadow-2xl">
+        <a href="tel:+905308869140" class="w-1/2 py-4 flex items-center justify-center text-white font-bold border-r border-gray-700 bg-mysred active:bg-red-800">
+            <i class="fa-solid fa-phone mr-2"></i> HEMEN ARA
+        </a>
+        <a href="https://wa.me/905308869140?text=Merhaba,%20acil%20lastik%20yardımı%20gerekiyor." target="_blank" class="w-1/2 py-4 flex items-center justify-center text-white font-bold bg-whatsapp active:bg-green-700">
+            <i class="fa-brands fa-whatsapp text-xl mr-2"></i> WHATSAPP
+        </a>
+    </div>
+
+    <!-- AOS Animation JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- SCRIPT FOR INTERACTIONS -->
+    <script>
+        // Initialize AOS animations
+        AOS.init({
+            once: true,
+            offset: 50,
+        });
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Sticky Navbar Effect on Scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-0');
+                navbar.classList.remove('py-2');
+                navbar.style.backgroundColor = 'rgba(18, 18, 18, 0.95)';
+            } else {
+                navbar.classList.add('py-2');
+                navbar.classList.remove('py-0');
+                navbar.style.backgroundColor = '#121212';
+            }
+        });
+    </script>
+</body>
+</html>
